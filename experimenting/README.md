@@ -1,0 +1,1 @@
+# Feel free to add to this folder as bad or good scrips as you like, just delete some unused scripts from time to time.

@@ -1,20 +1,32 @@
-*MARKDOWN CHEAT SHEET:*https://images.ctfassets.net/wp1lcwdav1p1/4Kz1Ao27PejcyFuWZ93hDy/a1b82cf0db13252cd76763ac529a6285/Screenshot_2024-12-17_at_18.51.54.png
-# Visual contextual understanding of Nvidia Eagle 2.5 8B
+
+# Visual contextual understanding of LLaVa v1.6 mistral 7B
 TODO
+
+# Development notes (CLEAR WHEN RELEASE!!!)
+- WHEN INSTALLING NEW PACKAGES, BEFORE COMMITNG RUN THIS COMMAND: `pip freeze > requirements.txt`
+
+- *MARKDOWN CHEAT SHEET:*https://images.ctfassets.net/wp1lcwdav1p1/4Kz1Ao27PejcyFuWZ93hDy/a1b82cf0db13252cd76763ac529a6285/Screenshot_2024-12-17_at_18.51.54.png
+
+- 
 
 ## Results
 TODO
 
-## Why Eagle 2.5
-Surpasses LLava 1.6 in MMMU, MathVista and TextVQA. Comparable performance with GPT-4o and Gemini-1.5 Pro.
+## Why LLaVa v1.6 mistral 7B
+TODO
 
 ## Requirements
-- Miniconda
+- Miniconda or Anaconda
+
+If using Miniconda and Windows, then install for `Just me` over `All users` is recommended so it could be added to the PATH.
 
 ## Install
-´sss´
+```
+conda create -n vlm_context python=3.10.18 -y
+conda activate vlm_context
+pip install -r requirements.txt
+```
 
-TODO
 
 ## Demo
 TODO
