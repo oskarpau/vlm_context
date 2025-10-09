@@ -1,0 +1,200 @@
+{
+  "architectures": [
+    "LlavaForConditionalGeneration"
+  ],
+```
+**`architectures`**: Specifies the main model class to instantiate. Here, `LlavaForConditionalGeneration` is a multimodal transformer architecture designed for both text and image inputs, supporting conditional generation tasks (e.g., answering questions about images).
+```
+  "ignore_index": -100,
+```
+**`ignore_index`**: Used during training to indicate which labels should be ignored when calculating loss (e.g., padding tokens or masked positions). `-100` is a common default in PyTorch for this purpose.
+```
+  "image_token_index": 32000,
+```
+**`image_token_index`**: The token ID reserved for representing images in the input sequence. This allows the model to distinguish image data from text data.
+```
+  "model_type": "llava",
+```
+**`model_type`**: Identifies the model family/type. `"llava"` signals this is a LLAVA (Large Language and Vision Assistant) model, which combines language and vision capabilities.
+```
+  "pad_token_id": 32001,
+```
+**`pad_token_id`**: The token ID used for padding sequences to a uniform length. Padding is necessary for batching inputs of different lengths.
+```
+  "projector_hidden_act": "gelu",
+```
+**`projector_hidden_act`**: The activation function used in the projector layer (which maps vision features to the language model space). `"gelu"` (Gaussian Error Linear Unit) is a smooth, non-linear activation commonly used in transformers.
+```
+  "text_config": {
+    "_name_or_path": "lmsys/vicuna-7b-v1.5",
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "max_position_embeddings": 4096,
+    "model_type": "llama",
+    "rms_norm_eps": 1e-05,
+    "torch_dtype": "float16",
+    "vocab_size": 32064
+  },
+```
+**`text_config`**: Configuration for the underlying language model (here, Vicuna-7B, based on LLaMA).
+- `_name_or_path`: Source or identifier for the pretrained language model.
+- `architectures`: Specifies the language model class (`LlamaForCausalLM` for causal language modeling).
+- `max_position_embeddings`: Maximum sequence length the model can handle (4096 tokens).
+- `model_type`: Indicates the language model family (`llama`).
+- `rms_norm_eps`: Epsilon value for RMS normalization layers, improving numerical stability.
+- `torch_dtype`: Data type for tensors (`float16` for reduced memory usage and faster computation).
+- `vocab_size`: Number of tokens in the language model’s vocabulary (32,064).
+```
+  "tie_word_embeddings": false,
+```
+**`tie_word_embeddings`**: If `true`, input and output word embeddings are shared. `false` means they are separate, which can allow more flexibility but increases parameter count.
+```
+  "torch_dtype": "float16",
+```
+**`torch_dtype`**: Global tensor data type for the model. `float16` is used for efficiency, especially on modern GPUs.
+```
+  "transformers_version": "4.36.0.dev0",
+```
+**`transformers_version`**: Specifies the version of the Hugging Face Transformers library required for this model.
+```
+  "vision_config": {
+    "hidden_size": 1024,
+    "image_size": 336,
+    "intermediate_size": 4096,
+    "model_type": "clip_vision_model",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "projection_dim": 768,
+    "vocab_size": 32000
+  },
+```
+**`vision_config`**: Configuration for the vision encoder (CLIP-like model).
+- `hidden_size`: Dimensionality of hidden layers (1024).
+- `image_size`: Input image resolution (336x336 pixels).
+- `intermediate_size`: Size of intermediate layers in the transformer (4096).
+- `model_type`: Specifies the vision model family (`clip_vision_model`).
+- `num_attention_heads`: Number of attention heads in each transformer block (16).
+- `num_hidden_layers`: Number of transformer layers (24).
+- `patch_size`: Size of image patches for the vision transformer (14x14 pixels).
+- `projection_dim`: Dimensionality for projecting vision features (768).
+- `vocab_size`: Vision model’s vocabulary size (32,000), typically for image tokens.
+```
+  "vision_feature_layer": -2,
+```
+**`vision_feature_layer`**: Specifies which layer’s output to use as the vision feature. `-2` means the second-to-last layer.
+```
+  "vision_feature_select_strategy": "default",
+```
+**`vision_feature_select_strategy`**: Strategy for selecting vision features. `"default"` uses the standard approach defined by the model.
+```
+  "vocab_size": 32064
+}
+```
+**`vocab_size`**: Top-level vocabulary size for the multimodal model (32,064 tokens), matching the language model’s vocabulary.
+
+---
+
+**Summary:**  
+This config defines a multimodal transformer model combining a LLaMA-based language model (Vicuna-7B) and a CLIP-like vision encoder. It specifies model architectures, token IDs, activation functions, normalization, data types, and detailed sub-configs for both text and vision components, ensuring compatibility and optimal performance for tasks involving both text and images.// filepath: c:\projects\vlm_context\llava-hf\llava-1.5-7b-hf\config.json
+{
+  "architectures": [
+    "LlavaForConditionalGeneration"
+  ],
+```
+**`architectures`**: Specifies the main model class to instantiate. Here, `LlavaForConditionalGeneration` is a multimodal transformer architecture designed for both text and image inputs, supporting conditional generation tasks (e.g., answering questions about images).
+```
+  "ignore_index": -100,
+```
+**`ignore_index`**: Used during training to indicate which labels should be ignored when calculating loss (e.g., padding tokens or masked positions). `-100` is a common default in PyTorch for this purpose.
+```
+  "image_token_index": 32000,
+```
+**`image_token_index`**: The token ID reserved for representing images in the input sequence. This allows the model to distinguish image data from text data.
+```
+  "model_type": "llava",
+```
+**`model_type`**: Identifies the model family/type. `"llava"` signals this is a LLAVA (Large Language and Vision Assistant) model, which combines language and vision capabilities.
+```
+  "pad_token_id": 32001,
+```
+**`pad_token_id`**: The token ID used for padding sequences to a uniform length. Padding is necessary for batching inputs of different lengths.
+```
+  "projector_hidden_act": "gelu",
+```
+**`projector_hidden_act`**: The activation function used in the projector layer (which maps vision features to the language model space). `"gelu"` (Gaussian Error Linear Unit) is a smooth, non-linear activation commonly used in transformers.
+```
+  "text_config": {
+    "_name_or_path": "lmsys/vicuna-7b-v1.5",
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "max_position_embeddings": 4096,
+    "model_type": "llama",
+    "rms_norm_eps": 1e-05,
+    "torch_dtype": "float16",
+    "vocab_size": 32064
+  },
+```
+**`text_config`**: Configuration for the underlying language model (here, Vicuna-7B, based on LLaMA).
+- `_name_or_path`: Source or identifier for the pretrained language model.
+- `architectures`: Specifies the language model class (`LlamaForCausalLM` for causal language modeling).
+- `max_position_embeddings`: Maximum sequence length the model can handle (4096 tokens).
+- `model_type`: Indicates the language model family (`llama`).
+- `rms_norm_eps`: Epsilon value for RMS normalization layers, improving numerical stability.
+- `torch_dtype`: Data type for tensors (`float16` for reduced memory usage and faster computation).
+- `vocab_size`: Number of tokens in the language model’s vocabulary (32,064).
+```
+  "tie_word_embeddings": false,
+```
+**`tie_word_embeddings`**: If `true`, input and output word embeddings are shared. `false` means they are separate, which can allow more flexibility but increases parameter count.
+```
+  "torch_dtype": "float16",
+```
+**`torch_dtype`**: Global tensor data type for the model. `float16` is used for efficiency, especially on modern GPUs.
+```
+  "transformers_version": "4.36.0.dev0",
+```
+**`transformers_version`**: Specifies the version of the Hugging Face Transformers library required for this model.
+```
+  "vision_config": {
+    "hidden_size": 1024,
+    "image_size": 336,
+    "intermediate_size": 4096,
+    "model_type": "clip_vision_model",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 24,
+    "patch_size": 14,
+    "projection_dim": 768,
+    "vocab_size": 32000
+  },
+```
+**`vision_config`**: Configuration for the vision encoder (CLIP-like model).
+- `hidden_size`: Dimensionality of hidden layers (1024).
+- `image_size`: Input image resolution (336x336 pixels).
+- `intermediate_size`: Size of intermediate layers in the transformer (4096).
+- `model_type`: Specifies the vision model family (`clip_vision_model`).
+- `num_attention_heads`: Number of attention heads in each transformer block (16).
+- `num_hidden_layers`: Number of transformer layers (24).
+- `patch_size`: Size of image patches for the vision transformer (14x14 pixels).
+- `projection_dim`: Dimensionality for projecting vision features (768).
+- `vocab_size`: Vision model’s vocabulary size (32,000), typically for image tokens.
+```
+  "vision_feature_layer": -2,
+```
+**`vision_feature_layer`**: Specifies which layer’s output to use as the vision feature. `-2` means the second-to-last layer.
+```
+  "vision_feature_select_strategy": "default",
+```
+**`vision_feature_select_strategy`**: Strategy for selecting vision features. `"default"` uses the standard approach defined by the model.
+```
+  "vocab_size": 32064
+}
+```
+**`vocab_size`**: Top-level vocabulary size for the multimodal model (32,064 tokens), matching the language model’s vocabulary.
+
+---
+
+**Summary:**  
+This config defines a multimodal transformer model combining a LLaMA-based language model (Vicuna-7B) and a CLIP-like vision encoder. It specifies model architectures, token IDs, activation functions, normalization, data types, and detailed sub-configs for both text and vision components, ensuring compatibility and optimal performance for tasks involving both text and images.
