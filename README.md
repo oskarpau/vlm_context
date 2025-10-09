@@ -32,8 +32,9 @@ pip install -r requirements.txt
 Run `download_locally.py`
 
 
-## Demo
-TODO
+## Usage
+### Saving images to database
+Run `image_questions_saving_qui.py` for saving images to the database. All formats should be supported, but when copying to clipboard, them images are usually converted to `.png` anyway so don't be suprised if `jpg` is saved as `png`.
 
 ## Citations
 Towards Interpreting Visual Information Processing in Vision-Language Models
