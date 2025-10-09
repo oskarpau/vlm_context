@@ -3,12 +3,11 @@
 TODO
 
 # Development notes (CLEAR WHEN RELEASE!!!)
-- WHEN INSTALLING NEW PACKAGES, BEFORE COMMITNG RUN THIS COMMAND: `pip freeze > requirements.txt`
-- If any packages were removed in someone else's commit, run: `pip-sync requirements.txt`
+- When installing new packages, run this: `pip freeze > requirements.txt`
+- If any packages were removed or changed in someone else's commit, run: `pip-sync requirements.txt`
 
-- *MARKDOWN CHEAT SHEET:*https://images.ctfassets.net/wp1lcwdav1p1/4Kz1Ao27PejcyFuWZ93hDy/a1b82cf0db13252cd76763ac529a6285/Screenshot_2024-12-17_at_18.51.54.png
+- `MARKDOWN CHEAT SHEET:`https://images.ctfassets.net/wp1lcwdav1p1/4Kz1Ao27PejcyFuWZ93hDy/a1b82cf0db13252cd76763ac529a6285/Screenshot_2024-12-17_at_18.51.54.png
 
-- 
 
 ## Results
 TODO
@@ -37,7 +36,8 @@ Run `download_locally.py`
 TODO
 
 ## Citations
-TODO
+Towards Interpreting Visual Information Processing in Vision-Language Models
+
 
 
 

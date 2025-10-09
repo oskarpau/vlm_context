@@ -11,9 +11,11 @@ import numpy as np
 from sklearn.decomposition import PCA
 
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+
 DEFAULT_PATHS: List[str] = [
-	"experimenting/mlp_residual_output_cat",
-	"experimenting/mlp_residual_output_remote",
+	str(SCRIPT_DIR / "mlp_residual_output_cat"),
+	str(SCRIPT_DIR / "mlp_residual_output_remote"),
 ]
 
 BASE_COLORS: List[str] = [
