@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ```
 ### Installing the model
-Run `download_locally.py`.
+Run `download_locally.py`
 
 
 ## Demo
