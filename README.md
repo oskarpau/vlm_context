@@ -5,7 +5,6 @@ TODO
 # Development notes (CLEAR WHEN RELEASE!!!)
 - When installing new packages, run this: `pip freeze > requirements.txt`
 - If any packages were removed or changed in someone else's commit, run: `pip-sync requirements.txt`
-
 - `MARKDOWN CHEAT SHEET:`https://images.ctfassets.net/wp1lcwdav1p1/4Kz1Ao27PejcyFuWZ93hDy/a1b82cf0db13252cd76763ac529a6285/Screenshot_2024-12-17_at_18.51.54.png
 
 
@@ -34,7 +33,7 @@ Run `download_locally.py`
 
 ## Usage
 ### Saving images to database
-Run `image_questions_saving_qui.py` for saving images to the database. All formats should be supported, but when copying to clipboard, them images are usually converted to `.png` anyway so don't be suprised if `jpg` is saved as `png`.
+Run `image_questions_saving_qui.py` for saving images to the database. All formats should be supported, but when copying to the clipboard, the images are usually converted to `.png` anyway so don't be suprised if `jpg` is saved as `png`.
 
 ## Citations
 Towards Interpreting Visual Information Processing in Vision-Language Models
