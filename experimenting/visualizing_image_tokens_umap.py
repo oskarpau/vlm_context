@@ -75,18 +75,25 @@ def _mean_cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
 	if a.size == 0 or b.size == 0:
 		return float("nan")
 
-	a_norms = np.linalg.norm(a, axis=1)
-	b_norms = np.linalg.norm(b, axis=1)
-	valid_a = a_norms > 0
-	valid_b = b_norms > 0
-	if not valid_a.any() or not valid_b.any():
+	length = min(a.shape[0], b.shape[0])
+	if length == 0:
 		return float("nan")
 
-	a_unit = a[valid_a] / a_norms[valid_a][:, None]
-	b_unit = b[valid_b] / b_norms[valid_b][:, None]
+	a_slice = a[:length]
+	b_slice = b[:length]
 
-	sim_matrix = np.clip(a_unit @ b_unit.T, -1.0, 1.0)
-	return float(sim_matrix.mean())
+	a_norms = np.linalg.norm(a_slice, axis=1)
+	b_norms = np.linalg.norm(b_slice, axis=1)
+	valid = (a_norms > 0) & (b_norms > 0)
+	if not valid.any():
+		return float("nan")
+
+	a_valid = a_slice[valid]
+	b_valid = b_slice[valid]
+	denominator = a_norms[valid] * b_norms[valid]
+	cosines = np.sum(a_valid * b_valid, axis=1) / denominator
+	cosines = np.clip(cosines, -1.0, 1.0)
+	return float(cosines.mean())
 
 
 def project_to_2d(embeds: np.ndarray, seed: int = 42) -> np.ndarray:

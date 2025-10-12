@@ -1,0 +1,2077 @@
+{
+  "last_image_index": 11,
+  "averages": {
+    "describe": {
+      "mlp": {
+        "text": {
+          "mean": 0.7211182350292802,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      },
+      "post_attention": {
+        "text": {
+          "mean": 0.7280742897031208,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      },
+      "final_norm": {
+        "text": {
+          "mean": 0.7350561618804932,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      }
+    },
+    "polling": {
+      "mlp": {
+        "text": {
+          "mean": 0.653617304749787,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      },
+      "post_attention": {
+        "text": {
+          "mean": 0.6610131845809519,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      },
+      "final_norm": {
+        "text": {
+          "mean": 0.7285081495841345,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      }
+    },
+    "qa": {
+      "mlp": {
+        "text": {
+          "mean": 0.7536949017085135,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      },
+      "post_attention": {
+        "text": {
+          "mean": 0.7596741737797856,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      },
+      "final_norm": {
+        "text": {
+          "mean": 0.8285915305217108,
+          "count": 12
+        },
+        "visual": {
+          "mean": 1.0,
+          "count": 12
+        }
+      }
+    }
+  },
+  "layer_averages": {
+    "describe": {
+      "mlp": {
+        "layer_00": {
+          "text": {
+            "mean": 0.7640937268733978,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_01": {
+          "text": {
+            "mean": 0.732437993089358,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_02": {
+          "text": {
+            "mean": 0.7489235103130341,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_03": {
+          "text": {
+            "mean": 0.7461541841427485,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_04": {
+          "text": {
+            "mean": 0.7492405573527018,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_05": {
+          "text": {
+            "mean": 0.7380700757106146,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_06": {
+          "text": {
+            "mean": 0.7296953896681467,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_07": {
+          "text": {
+            "mean": 0.7354213843743006,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_08": {
+          "text": {
+            "mean": 0.7333123236894608,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_09": {
+          "text": {
+            "mean": 0.7300278296073278,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_10": {
+          "text": {
+            "mean": 0.7358740170796713,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_11": {
+          "text": {
+            "mean": 0.7326143383979797,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_12": {
+          "text": {
+            "mean": 0.7248708009719849,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_13": {
+          "text": {
+            "mean": 0.7252963682015737,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_14": {
+          "text": {
+            "mean": 0.7199771950642267,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_15": {
+          "text": {
+            "mean": 0.7199201335509618,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_16": {
+          "text": {
+            "mean": 0.7145278056462606,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_17": {
+          "text": {
+            "mean": 0.7063075502713522,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_18": {
+          "text": {
+            "mean": 0.7026316126187643,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_19": {
+          "text": {
+            "mean": 0.7031314273675283,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_20": {
+          "text": {
+            "mean": 0.6986973484357198,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_21": {
+          "text": {
+            "mean": 0.6959387411673864,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_22": {
+          "text": {
+            "mean": 0.6976883361736933,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_23": {
+          "text": {
+            "mean": 0.6949755251407623,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_24": {
+          "text": {
+            "mean": 0.6940680543581644,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_25": {
+          "text": {
+            "mean": 0.6955350985129675,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_26": {
+          "text": {
+            "mean": 0.7021811654170355,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_27": {
+          "text": {
+            "mean": 0.7039794623851776,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_28": {
+          "text": {
+            "mean": 0.7126305649677912,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_29": {
+          "text": {
+            "mean": 0.7152785907189051,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_30": {
+          "text": {
+            "mean": 0.7209464510281881,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_31": {
+          "text": {
+            "mean": 0.7513359586397806,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      },
+      "post_attention": {
+        "layer_00": {
+          "text": {
+            "mean": 0.7647859007120132,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_01": {
+          "text": {
+            "mean": 0.7407209177811941,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_02": {
+          "text": {
+            "mean": 0.7590679874022802,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_03": {
+          "text": {
+            "mean": 0.7536545147498449,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_04": {
+          "text": {
+            "mean": 0.756368026137352,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_05": {
+          "text": {
+            "mean": 0.7497911949952444,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_06": {
+          "text": {
+            "mean": 0.7417638599872589,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_07": {
+          "text": {
+            "mean": 0.7431722929080328,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_08": {
+          "text": {
+            "mean": 0.742964173356692,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_09": {
+          "text": {
+            "mean": 0.7402154554923376,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_10": {
+          "text": {
+            "mean": 0.7408401668071747,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_11": {
+          "text": {
+            "mean": 0.7355620364348093,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_12": {
+          "text": {
+            "mean": 0.7312817722558975,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_13": {
+          "text": {
+            "mean": 0.7314016570647558,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_14": {
+          "text": {
+            "mean": 0.7269858320554098,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_15": {
+          "text": {
+            "mean": 0.7299754172563553,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_16": {
+          "text": {
+            "mean": 0.7249213655789694,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_17": {
+          "text": {
+            "mean": 0.716167097290357,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_18": {
+          "text": {
+            "mean": 0.7137363453706106,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_19": {
+          "text": {
+            "mean": 0.7093886286020279,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_20": {
+          "text": {
+            "mean": 0.70805491010348,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_21": {
+          "text": {
+            "mean": 0.706828753153483,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_22": {
+          "text": {
+            "mean": 0.70549276471138,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_23": {
+          "text": {
+            "mean": 0.7053859184185663,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_24": {
+          "text": {
+            "mean": 0.7041649520397186,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_25": {
+          "text": {
+            "mean": 0.7051961421966553,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_26": {
+          "text": {
+            "mean": 0.7075501382350922,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_27": {
+          "text": {
+            "mean": 0.7109005848566691,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_28": {
+          "text": {
+            "mean": 0.7144769777854284,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_29": {
+          "text": {
+            "mean": 0.7193296551704407,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_30": {
+          "text": {
+            "mean": 0.7263018091519674,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_31": {
+          "text": {
+            "mean": 0.7319300224383672,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      },
+      "final_norm": {
+        "layer_final_norm": {
+          "text": {
+            "mean": 0.7350561618804932,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      }
+    },
+    "polling": {
+      "mlp": {
+        "layer_00": {
+          "text": {
+            "mean": 0.7024613122145335,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_01": {
+          "text": {
+            "mean": 0.660942663749059,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_02": {
+          "text": {
+            "mean": 0.6661861191193262,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_03": {
+          "text": {
+            "mean": 0.6711390117804209,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_04": {
+          "text": {
+            "mean": 0.6858961681524912,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_05": {
+          "text": {
+            "mean": 0.6783849050601324,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_06": {
+          "text": {
+            "mean": 0.6668370217084885,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_07": {
+          "text": {
+            "mean": 0.6698497086763382,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_08": {
+          "text": {
+            "mean": 0.6664264301458994,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_09": {
+          "text": {
+            "mean": 0.6544125527143478,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_10": {
+          "text": {
+            "mean": 0.6515894830226898,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_11": {
+          "text": {
+            "mean": 0.6488910814126333,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_12": {
+          "text": {
+            "mean": 0.6439305742581686,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_13": {
+          "text": {
+            "mean": 0.648641437292099,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_14": {
+          "text": {
+            "mean": 0.6410017758607865,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_15": {
+          "text": {
+            "mean": 0.6459624220927557,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_16": {
+          "text": {
+            "mean": 0.6450145890315374,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_17": {
+          "text": {
+            "mean": 0.6299696763356527,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_18": {
+          "text": {
+            "mean": 0.6291344861189524,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_19": {
+          "text": {
+            "mean": 0.63263467947642,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_20": {
+          "text": {
+            "mean": 0.6335160881280899,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_21": {
+          "text": {
+            "mean": 0.624969944357872,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_22": {
+          "text": {
+            "mean": 0.6234796990950903,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_23": {
+          "text": {
+            "mean": 0.6194312224785488,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_24": {
+          "text": {
+            "mean": 0.6259293456872305,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_25": {
+          "text": {
+            "mean": 0.6239204009373983,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_26": {
+          "text": {
+            "mean": 0.6348216732343038,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_27": {
+          "text": {
+            "mean": 0.6346995681524277,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_28": {
+          "text": {
+            "mean": 0.6516250967979431,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_29": {
+          "text": {
+            "mean": 0.6570572654406229,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_30": {
+          "text": {
+            "mean": 0.6770238329966863,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_31": {
+          "text": {
+            "mean": 0.7699735164642334,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      },
+      "post_attention": {
+        "layer_00": {
+          "text": {
+            "mean": 0.7030487060546875,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_01": {
+          "text": {
+            "mean": 0.6757118950287501,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_02": {
+          "text": {
+            "mean": 0.6781843503316244,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_03": {
+          "text": {
+            "mean": 0.6818942030270895,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_04": {
+          "text": {
+            "mean": 0.6943736722071966,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_05": {
+          "text": {
+            "mean": 0.6954439580440521,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_06": {
+          "text": {
+            "mean": 0.6831133912007014,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_07": {
+          "text": {
+            "mean": 0.6846172362565994,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_08": {
+          "text": {
+            "mean": 0.6858104467391968,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_09": {
+          "text": {
+            "mean": 0.6704074243704478,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_10": {
+          "text": {
+            "mean": 0.6627348264058431,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_11": {
+          "text": {
+            "mean": 0.6544533024231592,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_12": {
+          "text": {
+            "mean": 0.6531782249609629,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_13": {
+          "text": {
+            "mean": 0.6553303599357605,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_14": {
+          "text": {
+            "mean": 0.6537857502698898,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_15": {
+          "text": {
+            "mean": 0.65308844546477,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_16": {
+          "text": {
+            "mean": 0.6565089176098505,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_17": {
+          "text": {
+            "mean": 0.6473107983668646,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_18": {
+          "text": {
+            "mean": 0.6439917236566544,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_19": {
+          "text": {
+            "mean": 0.6397776653369268,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_20": {
+          "text": {
+            "mean": 0.6396329502264658,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_21": {
+          "text": {
+            "mean": 0.6401643206675848,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_22": {
+          "text": {
+            "mean": 0.6397639364004135,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_23": {
+          "text": {
+            "mean": 0.6369607001543044,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_24": {
+          "text": {
+            "mean": 0.6358590722084044,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_25": {
+          "text": {
+            "mean": 0.6377265105644861,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_26": {
+          "text": {
+            "mean": 0.6419603526592256,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_27": {
+          "text": {
+            "mean": 0.6479862580696741,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_28": {
+          "text": {
+            "mean": 0.6520769596099854,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_29": {
+          "text": {
+            "mean": 0.6573168536027273,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_30": {
+          "text": {
+            "mean": 0.6694673399130503,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_31": {
+          "text": {
+            "mean": 0.6807413548231125,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      },
+      "final_norm": {
+        "layer_final_norm": {
+          "text": {
+            "mean": 0.7285081495841345,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      }
+    },
+    "qa": {
+      "mlp": {
+        "layer_00": {
+          "text": {
+            "mean": 0.8039251416921616,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_01": {
+          "text": {
+            "mean": 0.7738726486762365,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_02": {
+          "text": {
+            "mean": 0.7724817593892416,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_03": {
+          "text": {
+            "mean": 0.7772365808486938,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_04": {
+          "text": {
+            "mean": 0.7815526574850082,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_05": {
+          "text": {
+            "mean": 0.7770315408706665,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_06": {
+          "text": {
+            "mean": 0.7693547010421753,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_07": {
+          "text": {
+            "mean": 0.7681535184383392,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_08": {
+          "text": {
+            "mean": 0.7651874820391337,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_09": {
+          "text": {
+            "mean": 0.7511207063992819,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_10": {
+          "text": {
+            "mean": 0.7573006004095078,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_11": {
+          "text": {
+            "mean": 0.7525878250598907,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_12": {
+          "text": {
+            "mean": 0.7395820667346319,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_13": {
+          "text": {
+            "mean": 0.7417051295439402,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_14": {
+          "text": {
+            "mean": 0.734623317917188,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_15": {
+          "text": {
+            "mean": 0.7317063609759012,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_16": {
+          "text": {
+            "mean": 0.7384420285622278,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_17": {
+          "text": {
+            "mean": 0.7304308364788691,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_18": {
+          "text": {
+            "mean": 0.7272130797306696,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_19": {
+          "text": {
+            "mean": 0.7269750833511353,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_20": {
+          "text": {
+            "mean": 0.7313013871510824,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_21": {
+          "text": {
+            "mean": 0.7301256557305654,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_22": {
+          "text": {
+            "mean": 0.7361014733711878,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_23": {
+          "text": {
+            "mean": 0.7289412369330724,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_24": {
+          "text": {
+            "mean": 0.732305258512497,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_25": {
+          "text": {
+            "mean": 0.7249126036961874,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_26": {
+          "text": {
+            "mean": 0.732890913883845,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_27": {
+          "text": {
+            "mean": 0.7365040630102158,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_28": {
+          "text": {
+            "mean": 0.7508872250715891,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_29": {
+          "text": {
+            "mean": 0.7538675715525945,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_30": {
+          "text": {
+            "mean": 0.7864198237657547,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_31": {
+          "text": {
+            "mean": 0.8534965763489405,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      },
+      "post_attention": {
+        "layer_00": {
+          "text": {
+            "mean": 0.8073568791151047,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_01": {
+          "text": {
+            "mean": 0.7845482230186462,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_02": {
+          "text": {
+            "mean": 0.7804455210765203,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_03": {
+          "text": {
+            "mean": 0.7830962687730789,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_04": {
+          "text": {
+            "mean": 0.785528634985288,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_05": {
+          "text": {
+            "mean": 0.787299300233523,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_06": {
+          "text": {
+            "mean": 0.7801749209562937,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_07": {
+          "text": {
+            "mean": 0.7787124613920847,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_08": {
+          "text": {
+            "mean": 0.7743990371624628,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_09": {
+          "text": {
+            "mean": 0.7635516872008642,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_10": {
+          "text": {
+            "mean": 0.7670042713483175,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_11": {
+          "text": {
+            "mean": 0.7599255442619324,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_12": {
+          "text": {
+            "mean": 0.7505846867958704,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_13": {
+          "text": {
+            "mean": 0.7521859804789225,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_14": {
+          "text": {
+            "mean": 0.7483592430750529,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_15": {
+          "text": {
+            "mean": 0.7418864667415619,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_16": {
+          "text": {
+            "mean": 0.7462149659792582,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_17": {
+          "text": {
+            "mean": 0.7408808221419653,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_18": {
+          "text": {
+            "mean": 0.7400918900966644,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_19": {
+          "text": {
+            "mean": 0.7380201270182928,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_20": {
+          "text": {
+            "mean": 0.7415228486061096,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_21": {
+          "text": {
+            "mean": 0.7408115168412527,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_22": {
+          "text": {
+            "mean": 0.7437901198863983,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_23": {
+          "text": {
+            "mean": 0.7443903038899103,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_24": {
+          "text": {
+            "mean": 0.7441243777672449,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_25": {
+          "text": {
+            "mean": 0.7441018919150034,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_26": {
+          "text": {
+            "mean": 0.746076226234436,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_27": {
+          "text": {
+            "mean": 0.74940953652064,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_28": {
+          "text": {
+            "mean": 0.7519245793422064,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_29": {
+          "text": {
+            "mean": 0.7556848675012589,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_30": {
+          "text": {
+            "mean": 0.7636795888344446,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        },
+        "layer_31": {
+          "text": {
+            "mean": 0.77379077176253,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      },
+      "final_norm": {
+        "layer_final_norm": {
+          "text": {
+            "mean": 0.8285915305217108,
+            "count": 12
+          },
+          "visual": {
+            "mean": 1.0,
+            "count": 12
+          }
+        }
+      }
+    }
+  }
+}

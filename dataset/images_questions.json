@@ -3,5 +3,60 @@
     "image_filename": "0000.png",
     "primary_object": "cat",
     "secondary_object": "carpet"
+  },
+  {
+    "image_filename": "0001.png",
+    "primary_object": "elephant",
+    "secondary_object": "human"
+  },
+  {
+    "image_filename": "0002.png",
+    "primary_object": "elephant",
+    "secondary_object": "tree"
+  },
+  {
+    "image_filename": "0003.png",
+    "primary_object": "girl",
+    "secondary_object": "boy"
+  },
+  {
+    "image_filename": "0004.png",
+    "primary_object": "mangos",
+    "secondary_object": "VISA sign"
+  },
+  {
+    "image_filename": "0005.png",
+    "primary_object": "lime",
+    "secondary_object": "pepper shaker"
+  },
+  {
+    "image_filename": "0006.png",
+    "primary_object": "pizza box",
+    "secondary_object": "bowl of fruits"
+  },
+  {
+    "image_filename": "0007.png",
+    "primary_object": "door",
+    "secondary_object": "stove"
+  },
+  {
+    "image_filename": "0008.png",
+    "primary_object": "orange",
+    "secondary_object": "forest"
+  },
+  {
+    "image_filename": "0009.png",
+    "primary_object": "woman",
+    "secondary_object": "paper roll"
+  },
+  {
+    "image_filename": "0010.png",
+    "primary_object": "woman",
+    "secondary_object": "juice carton"
+  },
+  {
+    "image_filename": "0011.png",
+    "primary_object": "laptop",
+    "secondary_object": "telephone"
   }
 ]

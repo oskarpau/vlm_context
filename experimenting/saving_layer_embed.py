@@ -1,11 +1,15 @@
 import requests
 from pathlib import Path
+from typing import Union
 
 import numpy as np
 from PIL import Image
 
 import torch
 from transformers import AutoProcessor, LlavaForConditionalGeneration
+
+PROMPT = "Describe the remotes to me"
+OUTPUT_DIR = "experimenting/mlp_residual_output_remote"
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = str(SCRIPT_DIR / "llava-hf/llava-1.5-7b-hf")
@@ -62,9 +66,162 @@ def make_mlp_hook(
             special_indices=special_token_indices,
         )
 
-        print(
-            "Saved token embeddings:",
-            f"visual={visual_tokens.shape}, text={text_tokens.shape}, special={special_tokens.shape}"
+        saved = True
+
+    return hook
+
+# Hook for saving embeddings after attention (after add & norm, before MLP)
+def make_post_attention_hook(
+    visual_token_indices: np.ndarray,
+    text_token_indices: np.ndarray,
+    special_token_indices: np.ndarray,
+    output_path: Path,
+):
+    """Create a forward hook that stores token embeddings after attention (after add & norm, before MLP)."""
+    saved = False
+    def hook(module, module_input, module_output):
+        nonlocal saved
+        if saved:
+            return
+        # module_output is the output of the attention layer
+        # In LLaMA, the output is typically normalized before MLP
+        # We save the normalized output
+        normed_output = module_output.detach().to(torch.float32).cpu().numpy()
+        total_tokens = normed_output.shape[1]
+        expected_tokens = (
+            len(visual_token_indices)
+            + len(text_token_indices)
+            + len(special_token_indices)
+        )
+        if total_tokens != expected_tokens:
+            return
+        visual_tokens = normed_output[:, visual_token_indices, :]
+        text_tokens = normed_output[:, text_token_indices, :]
+        special_tokens = normed_output[:, special_token_indices, :]
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(
+            output_path,
+            visual_tokens=visual_tokens,
+            text_tokens=text_tokens,
+            special_tokens=special_tokens,
+            visual_indices=visual_token_indices,
+            text_indices=text_token_indices,
+            special_indices=special_token_indices,
+        )
+        saved = True
+    return hook
+
+
+def make_final_norm_hook(
+    visual_token_indices: np.ndarray,
+    text_token_indices: np.ndarray,
+    special_token_indices: np.ndarray,
+    output_path: Path,
+):
+    """Hook to capture the final language-model RMSNorm output."""
+
+    saved = False
+
+    def hook(module, module_input, module_output):
+        nonlocal saved
+        if saved:
+            return
+
+        hidden = module_output.detach().to(torch.float32).cpu().numpy()
+        total_tokens = hidden.shape[1]
+        expected_tokens = (
+            len(visual_token_indices)
+            + len(text_token_indices)
+            + len(special_token_indices)
+        )
+
+        if total_tokens != expected_tokens:
+            return
+
+        visual_tokens = hidden[:, visual_token_indices, :]
+        text_tokens = hidden[:, text_token_indices, :]
+        special_tokens = hidden[:, special_token_indices, :]
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(
+            output_path,
+            visual_tokens=visual_tokens,
+            text_tokens=text_tokens,
+            special_tokens=special_tokens,
+            visual_indices=visual_token_indices,
+            text_indices=text_token_indices,
+            special_indices=special_token_indices,
+        )
+
+
+        saved = True
+
+    return hook
+
+
+def make_rotary_hook(
+    visual_token_indices: np.ndarray,
+    text_token_indices: np.ndarray,
+    special_token_indices: np.ndarray,
+    output_path: Path,
+):
+    """Hook to capture cosine/sine caches emitted by rotary embeddings."""
+
+    saved = False
+
+    def hook(module, module_input, module_output):
+        nonlocal saved
+        if saved:
+            return
+
+        if not isinstance(module_output, (tuple, list)) or len(module_output) < 2:
+            return
+
+        cos, sin = module_output[0], module_output[1]
+        if cos is None or sin is None:
+            return
+
+        cos_np = cos.detach().to(torch.float32).cpu().numpy()
+        sin_np = sin.detach().to(torch.float32).cpu().numpy()
+
+        # Expect (batch, seq_len, dim) or (seq_len, dim)
+        if cos_np.ndim == 2:
+            cos_np = cos_np[None, ...]
+            sin_np = sin_np[None, ...]
+
+        if cos_np.ndim != 3:
+            return
+
+        total_tokens = cos_np.shape[1]
+        expected_tokens = (
+            len(visual_token_indices)
+            + len(text_token_indices)
+            + len(special_token_indices)
+        )
+
+        if total_tokens != expected_tokens:
+            return
+
+        visual_cos = cos_np[:, visual_token_indices, :]
+        text_cos = cos_np[:, text_token_indices, :]
+        special_cos = cos_np[:, special_token_indices, :]
+
+        visual_sin = sin_np[:, visual_token_indices, :]
+        text_sin = sin_np[:, text_token_indices, :]
+        special_sin = sin_np[:, special_token_indices, :]
+
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(
+            output_path,
+            visual_cos=visual_cos,
+            text_cos=text_cos,
+            special_cos=special_cos,
+            visual_sin=visual_sin,
+            text_sin=text_sin,
+            special_sin=special_sin,
+            visual_indices=visual_token_indices,
+            text_indices=text_token_indices,
+            special_indices=special_token_indices,
         )
 
         saved = True
@@ -72,84 +229,128 @@ def make_mlp_hook(
     return hook
 
 
-OUTPUT_DIR = Path("experimenting/mlp_residual_output_remote")
+DEFAULT_IMAGE_URL = "http://images.cocodataset.org/val2017/000000039769.jpg"
 
 processor = AutoProcessor.from_pretrained(MODEL_PATH)
 
-# Define a chat history and use `apply_chat_template` to get correctly formatted prompt
-# Each value in "content" has to be a list of dicts with types ("text", "image") 
-conversation = [
-    {
 
-      "role": "user",
-      "content": [
-          {"type": "text", "text": "Describe the remotes to me"},
-          {"type": "image"},
-        ],
-    },
-]
-prompt = processor.apply_chat_template(conversation, add_generation_prompt=True)
+def _load_image(image_source: Union[str, Path]) -> Image.Image:
+    path_str = str(image_source)
+    if path_str.startswith("http://") or path_str.startswith("https://"):
+        return Image.open(requests.get(path_str, stream=True).raw)
+    return Image.open(image_source)
 
-image_file = "http://images.cocodataset.org/val2017/000000039769.jpg"
-raw_image = Image.open(requests.get(image_file, stream=True).raw)
-inputs = processor(images=raw_image, text=prompt, return_tensors='pt').to(0, torch.float16)
 
-tokenizer = processor.tokenizer
+def capture_token_embeddings(
+    prompt: str,
+    output_dir: Union[str, Path],
+    image_source: Union[str, Path] = DEFAULT_IMAGE_URL,
+    max_new_tokens: int = 1,
+) -> str:
+    """Capture token embeddings for a given prompt and save them to ``output_dir``."""
 
-input_ids = inputs['input_ids'][0].detach().cpu().numpy()
-attention_mask = inputs['attention_mask'][0].detach().cpu().numpy()
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
 
-image_token_id = getattr(model.config, "image_token_index", None)
+    conversation = [
+        {
+            "role": "user",
+            "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image"},
+            ],
+        },
+    ]
 
-visual_mask = (input_ids == image_token_id)
+    formatted_prompt = processor.apply_chat_template(conversation, add_generation_prompt=True)
+    raw_image = _load_image(image_source)
 
-special_token_ids = set(tokenizer.all_special_ids or [])
+    device = model.device
+    inputs = processor(images=raw_image, text=formatted_prompt, return_tensors="pt").to(device)
+    inputs = inputs.to(device, dtype=torch.float16)
 
-def _add_token_id(container: set[int], value):
-    if value is None:
-        return
-    if isinstance(value, (list, tuple)):
-        for v in value:
-            if v is not None:
-                container.add(int(v))
-    else:
-        container.add(int(value))
+    tokenizer = processor.tokenizer
 
-for attr in ("pad_token_id", "bos_token_id", "eos_token_id"):
-    _add_token_id(special_token_ids, getattr(tokenizer, attr, None))
-    _add_token_id(special_token_ids, getattr(model.config, attr, None))
+    input_ids = inputs["input_ids"][0].detach().cpu().numpy()
+    attention_mask = inputs["attention_mask"][0].detach().cpu().numpy()
 
-if image_token_id in special_token_ids:
-    special_token_ids.remove(image_token_id)
+    image_token_id = getattr(model.config, "image_token_index", None)
 
-pad_mask = attention_mask == 0
-core_special_mask = np.isin(input_ids, list(special_token_ids))
-special_mask = pad_mask | ((attention_mask == 1) & core_special_mask)
+    visual_mask = input_ids == image_token_id
 
-text_mask = (attention_mask == 1) & ~(visual_mask | core_special_mask)
+    special_token_ids = set(tokenizer.all_special_ids or [])
 
-visual_indices = np.nonzero(visual_mask)[0]
-text_indices = np.nonzero(text_mask)[0]
-special_indices = np.nonzero(special_mask)[0]
+    def _add_token_id(container: set[int], value):
+        if value is None:
+            return
+        if isinstance(value, (list, tuple)):
+            for v in value:
+                if v is not None:
+                    container.add(int(v))
+        else:
+            container.add(int(value))
 
-print(
-    "Token categorisation:",
-    f"total={len(input_ids)}, visual={len(visual_indices)}, text={len(text_indices)}, special={len(special_indices)}",
-)
+    for attr in ("pad_token_id", "bos_token_id", "eos_token_id"):
+        _add_token_id(special_token_ids, getattr(tokenizer, attr, None))
+        _add_token_id(special_token_ids, getattr(model.config, attr, None))
 
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    if image_token_id in special_token_ids:
+        special_token_ids.remove(image_token_id)
 
-hook_handles = []
-layers = model.model.language_model.layers
-for layer_idx in range(7, len(layers), 8):
-    output_path = OUTPUT_DIR / f"layer_{layer_idx:02d}.npz"
-    handle = layers[layer_idx].mlp.register_forward_hook(
-        make_mlp_hook(visual_indices, text_indices, special_indices, output_path)
+    pad_mask = attention_mask == 0
+    core_special_mask = np.isin(input_ids, list(special_token_ids))
+    special_mask = pad_mask | ((attention_mask == 1) & core_special_mask)
+
+    text_mask = (attention_mask == 1) & ~(visual_mask | core_special_mask)
+
+    visual_indices = np.nonzero(visual_mask)[0]
+    text_indices = np.nonzero(text_mask)[0]
+    special_indices = np.nonzero(special_mask)[0]
+
+    print(
+        "Token categorisation:",
+        f"total={len(input_ids)}, visual={len(visual_indices)}, text={len(text_indices)}, special={len(special_indices)}",
     )
-    hook_handles.append(handle)
 
-output = model.generate(**inputs, max_new_tokens=200, do_sample=False)
-print(processor.decode(output[0][2:], skip_special_tokens=True))
+    hook_handles = []
+    layers = model.model.language_model.layers
+    for layer_idx in range(0, len(layers), 1):
+        output_path = output_dir / f"layer_{layer_idx:02d}.npz"
+        handle = layers[layer_idx].mlp.register_forward_hook(
+            make_mlp_hook(visual_indices, text_indices, special_indices, output_path)
+        )
+        hook_handles.append(handle)
 
-for handle in hook_handles:
-    handle.remove()
+        output_path_attn = output_dir / f"layer_{layer_idx:02d}_postattn.npz"
+        handle_attn = layers[layer_idx].post_attention_layernorm.register_forward_hook(
+            make_post_attention_hook(visual_indices, text_indices, special_indices, output_path_attn)
+        )
+        hook_handles.append(handle_attn)
+
+    final_norm_path = output_dir / "final_norm.npz"
+    handle_final_norm = model.model.language_model.norm.register_forward_hook(
+        make_final_norm_hook(visual_indices, text_indices, special_indices, final_norm_path)
+    )
+    hook_handles.append(handle_final_norm)
+
+    rotary_path = output_dir / "rotary_cache.npz"
+    handle_rotary = model.model.language_model.rotary_emb.register_forward_hook(
+        make_rotary_hook(visual_indices, text_indices, special_indices, rotary_path)
+    )
+    hook_handles.append(handle_rotary)
+
+    output = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+    decoded = processor.decode(output[0][2:], skip_special_tokens=True)
+    print(decoded)
+
+    for handle in hook_handles:
+        handle.remove()
+
+    return decoded
+
+
+if __name__ == "__main__":
+    capture_token_embeddings(
+        prompt=PROMPT,
+        output_dir=Path(OUTPUT_DIR),
+    )
