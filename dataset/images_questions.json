@@ -58,5 +58,50 @@
     "image_filename": "0011.png",
     "primary_object": "laptop",
     "secondary_object": "telephone"
+  },
+  {
+    "image_filename": "0012.png",
+    "primary_object": "car",
+    "secondary_object": "bus"
+  },
+  {
+    "image_filename": "0013.png",
+    "primary_object": "human",
+    "secondary_object": "traffic lights"
+  },
+  {
+    "image_filename": "0014.png",
+    "primary_object": "pizza",
+    "secondary_object": "clock"
+  },
+  {
+    "image_filename": "0015.png",
+    "primary_object": "sandwich",
+    "secondary_object": "remote"
+  },
+  {
+    "image_filename": "0016.png",
+    "primary_object": "cake",
+    "secondary_object": "scissors"
+  },
+  {
+    "image_filename": "0017.png",
+    "primary_object": "human",
+    "secondary_object": "sink"
+  },
+  {
+    "image_filename": "0018.png",
+    "primary_object": "human",
+    "secondary_object": "boat"
+  },
+  {
+    "image_filename": "0019.png",
+    "primary_object": "car",
+    "secondary_object": "refrigerator"
+  },
+  {
+    "image_filename": "0020.png",
+    "primary_object": "human",
+    "secondary_object": "potted plant"
   }
 ]
