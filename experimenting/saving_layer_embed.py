@@ -8,8 +8,8 @@ from PIL import Image
 import torch
 from transformers import AutoProcessor, LlavaForConditionalGeneration
 
-PROMPT = "Describe the remotes to me"
-OUTPUT_DIR = "experimenting/mlp_residual_output_remote"
+PROMPT = "Describe the cats to me"
+OUTPUT_DIR = "experimenting/mlp_residual_output_cat"
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = str(SCRIPT_DIR / "llava-hf/llava-1.5-7b-hf")

@@ -250,7 +250,7 @@ def main() -> None:
 	parser.add_argument(
 		"--output",
 		type=Path,
-		default=None,
+		default="experimenting/",
 		help=(
 			"Optional path for saving plots. Provide a directory to write one PNG per prompt, "
 			"or a filename stem (with extension) to suffix by prompt."

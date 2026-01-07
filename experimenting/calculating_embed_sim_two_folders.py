@@ -73,31 +73,61 @@ def load_embeddings(path: Path, include_special: bool) -> Dict[str, np.ndarray]:
 	return {key: value for key, value in category_arrays.items() if value.size}
 
 
-def _mean_cosine_similarity(a: np.ndarray, b: np.ndarray) -> float:
-	"""Compute the average cosine similarity between two embedding sets."""
+def _mean_cosine_similarity(
+	a: np.ndarray,
+	b: np.ndarray,
+	*,
+	debug_label: str | None = None,
+) -> float:
+	"""Compute the average cosine similarity between two embedding sets.
 
-	if a.size == 0 or b.size == 0:
-		return float("nan")
+	When ``debug_label`` is provided, also print per-token mean similarities where
+	each token embedding from ``a`` is compared to all token embeddings from ``b``.
+	"""
+	import numpy as np
+	from numpy.linalg import norm
+	print(a.shape)
+	print(b.shape)
 
-	length = min(a.shape[0], b.shape[0])
-	if length == 0:
-		return float("nan")
+	cosine = np.sum(a * b, axis=1) / (norm(a, axis=1) * norm(b, axis=1))
+	print("Cosine Similarity:", cosine)
+	mean_cosine = cosine
+	return mean_cosine
+		# if a.size == 0 or b.size == 0:
+		# 	return float("nan")
 
-	a_slice = a[:length]
-	b_slice = b[:length]
+	# length = min(a.shape[0], b.shape[0])
+	# if length == 0:
+	# 	return float("nan")
 
-	a_norms = np.linalg.norm(a_slice, axis=1)
-	b_norms = np.linalg.norm(b_slice, axis=1)
-	valid = (a_norms > 0) & (b_norms > 0)
-	if not valid.any():
-		return float("nan")
+	# a_slice = a[:length]
+	# b_slice = b[:length]
 
-	a_valid = a_slice[valid]
-	b_valid = b_slice[valid]
-	denominator = a_norms[valid] * b_norms[valid]
-	cosines = np.sum(a_valid * b_valid, axis=1) / denominator
-	cosines = np.clip(cosines, -1.0, 1.0)
-	return float(cosines.mean())
+	# a_norms = np.linalg.norm(a_slice, axis=1)
+	# b_norms = np.linalg.norm(b_slice, axis=1)
+	# valid = (a_norms > 0) & (b_norms > 0)
+	# if not valid.any():
+	# 	return float("nan")
+
+	# a_valid = a_slice[valid]
+	# b_valid = b_slice[valid]
+	# denominator = a_norms[valid] * b_norms[valid]
+	# cosines = np.sum(a_valid * b_valid, axis=1) / denominator
+	# mean_cosine = float(cosines.mean())
+
+	# if debug_label is not None:
+	# 	# Compare every token from ``a`` against every token from ``b`` and
+	# 	# print the per-token average similarities.
+	# 	a_unit = a_valid / a_norms[valid][:, None]
+	# 	b_unit = b_valid / b_norms[valid][:, None]
+	# 	pairwise = a_unit @ b_unit.T
+	# 	per_token = pairwise.mean(axis=1)
+
+	# 	print(f"{debug_label} per-token mean cosine similarities ({per_token.size} tokens):")
+	# 	for idx, value in enumerate(per_token, start=1):
+	# 		print(f"  token_{idx:03d}: {value:.6f}")
+
+	# return mean_cosine
 
 
 def _gather_layer_variants(folder: Path) -> Dict[str, Dict[str, Path]]:
@@ -151,7 +181,12 @@ def compute_layer_similarities(
 			if "text" in arrays_a and "text" in arrays_b:
 				text_sim = _mean_cosine_similarity(arrays_a["text"], arrays_b["text"])
 			if "visual" in arrays_a and "visual" in arrays_b:
-				visual_sim = _mean_cosine_similarity(arrays_a["visual"], arrays_b["visual"])
+				debug_label = f"{layer_name} [{variant}] visual"
+				visual_sim = _mean_cosine_similarity(
+					arrays_a["visual"],
+					arrays_b["visual"],
+					debug_label=debug_label,
+				)
 
 			layer_variants[variant] = {
 				"text": text_sim,
@@ -160,7 +195,7 @@ def compute_layer_similarities(
 
 		if layer_variants:
 			similarities[layer_name] = layer_variants
-
+		break
 	return similarities
 
 

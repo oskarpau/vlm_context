@@ -1,18 +1,5 @@
 
 # Visual contextual understanding of LLaVa v1.6 mistral 7B
-TODO
-
-# Development notes (CLEAR WHEN RELEASE!!!)
-- When installing new packages, run this: `pip freeze > requirements.txt`
-- If any packages were removed or changed in someone else's commit, run: `pip-sync requirements.txt`
-- `MARKDOWN CHEAT SHEET:`https://images.ctfassets.net/wp1lcwdav1p1/4Kz1Ao27PejcyFuWZ93hDy/a1b82cf0db13252cd76763ac529a6285/Screenshot_2024-12-17_at_18.51.54.png
-
-
-## Results
-TODO
-
-## Why LLaVa v1.6 mistral 7B
-TODO
 
 ## Requirements
 - Miniconda or Anaconda
@@ -44,7 +31,7 @@ Run `run_model_and_calculate_mean_sim_for_dataset.py`
 ### For saving layer embeddings manually for specific prompt and image
 Run `saving_layer_embed.py`
 
-### For computing and plottinf embedding similarities of two folders with embeddings
+### For computing and plotting embedding similarities of two folders with embeddings
 Run `compute_and_plot_embed_sim_two_folders.py`
 
 ## Citations
